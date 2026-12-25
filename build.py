@@ -11,10 +11,10 @@ def b(id,c,body,ch=None,tone=None):
     a=f' data-ch="{ch[0]}" data-bg="{ch[1]}" data-fg="{ch[2]}" data-ac="{ch[3]}"' if ch else ''
     if tone:a+=f' data-bg="{tone[0]}" data-fg="{tone[1]}" data-ac="{tone[2]}"'
     P.append(f'<section id="{id}" class="b {c}{" first" if ch and id!="top" else ""}"{a}>{body}</section>')
-INK,PAPER,OR='#0c0a09','#f6f5f2','#ff5a0a'
+INK,PAPER,OR='#0c0a09','#f6f5f2','#ed660c'
 # the story is black and white; Bondy is the one part in colour, in its own campaign colours
 BONDY,BONDY_DEEP=('#d9b8ff','#3d1580','#3d1580'),('#260b55','#f6f5f2','#fe82e0')
-DARK,LIGHT=(INK,PAPER,OR),(PAPER,INK,'#c43f00')
+DARK,LIGHT=(INK,PAPER,OR),(PAPER,INK,'#ed660c')
 CAP='''<div class="cap"><p>A story of belief, intention, and execution.<br>A celebration of great work, &amp; even greater people.</p><p>A tribute<br>2024–2026</p><p>Financial inclusion,<br>emerging markets</p></div>'''
 TEAM=[('will','Will','Co-founder &amp; CEO','A leader who turned a belief into a company. He didn’t just build Haraka — he articulated its soul.','Making finance accessible from Wall Street to every street'),
 ('jessica','Jessica','Co-founder &amp; COO','Haraka’s backbone and real life superwoman. From operations, to product, to customer success…she made it work excellently.','Yep, we can do it guys. Everything is achievable.'),
@@ -55,7 +55,7 @@ b('access','flush',f'{fr("x-door","Hands and an eye in the narrow gap between tw
 
 b('birth','title','<h2><span class="over">The birth of</span><span class="fit hk" data-max="900" data-m="22" role="img" aria-label="Haraka">'+''.join(f'<span aria-hidden="true" data-k="{i}" style="background-image:url(assets/img/{hk[i]}.webp)">{c}</span>' for i,c in enumerate('HARAKA'))+'</span></h2>',('02 Haraka',)+LIGHT)
 b('pioneers','flush team',f'<h2 class="xl by">Pioneered by</h2>{man(TEAM[0])}<p class="xl and">&amp;</p>{man(TEAM[1])}')
-b('mission','mid',f'<h2 class="xl long" data-fill>{tint((INK,"Haraka set out to make ¦ financial systems feel |"),("#e04a00","less exclusive, | less complex, | and more human."))}</h2>')
+b('mission','mid',f'<h2 class="xl long" data-fill>{tint((INK,"Haraka set out to make ¦ financial systems feel |"),("#ed660c","less exclusive, | less complex, | and more human."))}</h2>')
 
 # "Our solution" stands alone in black and white; a little further on, the page turns Bondy's colour and the name rises
 b('bondy','pin','<div class="stick"><h2><span class="ours">Our solution</span> <span class="name" role="img" aria-label="Bondy">'+''.join(f'<span aria-hidden="true" style="--i:{i}">{c}</span>' for i,c in enumerate('Bondy'))+'</span></h2></div>',('03 Bondy',)+BONDY)
@@ -65,7 +65,7 @@ b('campaign','row',WALL)
 # one country per screen, on a globe that turns from one to the next
 PL='<span class="pl">+</span>'
 two=lambda m:'<br>'.join('<span class="fl">'+w.replace('+',PL)+'</span>' for w in m.split(' '))
-P.append('<section id="impact" class="b pin" data-bg="#0c0a09" data-fg="#f6f5f2" data-ac="#ff5a0a"><div class="stick"><canvas id="globe" aria-hidden="true"></canvas><h2 class="xl gt">The impact<br>&amp; scale</h2>'+''.join(f'<article class="ctry {fl}"><div class="flag">{I(fl)}<span>{co}</span></div><h3>{two(m)}</h3><figure><blockquote>{t}</blockquote><figcaption>{n}, {pl}. {j}</figcaption></figure></article>' for t,n,pl,j,fl,co,m in Q)+'</div></section>')
+P.append('<section id="impact" class="b pin" data-bg="#0c0a09" data-fg="#f6f5f2" data-ac="#ed660c"><div class="stick"><canvas id="globe" aria-hidden="true"></canvas><h2 class="xl gt">The impact<br>&amp; scale</h2>'+''.join(f'<article class="ctry {fl}"><div class="flag">{I(fl)}<span>{co}</span></div><h3>{two(m)}</h3><figure><blockquote>{t}</blockquote><figcaption>{n}, {pl}. {j}</figcaption></figure></article>' for t,n,pl,j,fl,co,m in Q)+'</div></section>')
 b('projects','row','<h2 class="xl">Other<br>projects</h2>'+''.join(f'<article class="place">{I(g,"","logo")}<p class="role">In partnership with</p><h3>{n}</h3><p class="line">{x}</p></article>' for g,n,x in PROJ))
 
 b('drivers','flush team','<h2 class="xl">Meet the<br>Drivers</h2>'+''.join(map(man,TEAM[2:])),('04 Drivers',)+LIGHT)
@@ -73,7 +73,7 @@ b('ogs','col','<div class="two"><h2 class="lg">Celebrating everyone</h2><p class
 
 # the lights gather into the ring, the ring turns, then its lights become Thank YOU! (Ima's choice; the other versions are in round7)
 b('moments-title','mid','<h2 class="xl big">The work<br>&amp; The moments</h2>',('05 Moments',)+DARK)
-P.append('<section id="moments" class="b pin"><div class="stick"><canvas id="lights" aria-hidden="true"></canvas><div class="ring">'+''.join(f'<div class="ph">{I("m-"+n,al)}</div>' for n,al in A)+'</div><div class="thx"><div><p class="lead">To our partners, advisers, investors <br>&amp; everyone who supported us on this journey</p><h2 class="fit" data-max="520" data-m="44">Thank YOU!</h2></div></div></div>'+f'<i id="thanks" data-ch="06 The end" data-bg="{PAPER}" data-fg="{INK}" data-ac="#c43f00"></i></section>')
+P.append('<section id="moments" class="b pin"><div class="stick"><canvas id="lights" aria-hidden="true"></canvas><div class="ring">'+''.join(f'<div class="ph">{I("m-"+n,al)}</div>' for n,al in A)+'</div><div class="thx"><div><p class="lead">To our partners, advisers, investors <br>&amp; everyone who supported us on this journey</p><h2 class="fit" data-max="520" data-m="44">Thank YOU!</h2></div></div></div>'+f'<i id="thanks" data-ch="06 The end" data-bg="{PAPER}" data-fg="{INK}" data-ac="#ed660c"></i></section>')
 # the lights go down, the last call closes to one light, and that light becomes the last page
 P.append(f'<section id="end" class="b pin first" data-bg="{INK}" data-fg="{PAPER}" data-ac="{OR}"><div class="stick"><h2 class="xl big">'+' '.join(f'<span>{w}</span>' for w in 'Our story ends here.'.split()).replace('story</span> ','story</span><br>')+f'</h2><div class="call">{"".join(I("call-"+n.lower(),n+" on the last team call, making a finger heart","c-"+n.lower()) for n in ("Michael","Jessica","Dawson","Ima","Will"))}</div><i class="bloom"></i><i class="sun"></i><div class="fin"><h2 class="xl big"><span>The belief</span><br><span><em>lives on</em></span></h2><p class="lead">“Financial inclusion should belong to everyone”</p><p class="credit">WRITTEN, DESIGNED &amp; DEVELOPED BY IMA&nbsp;🫶🏽</p></div></div></section>')
 WAVE='<svg viewBox="0 0 480 24" preserveAspectRatio="none" aria-hidden="true"><path d="M0 12'+''.join(' q15 -11 30 0 t30 0' for _ in range(8))+'"/></svg>'
@@ -82,6 +82,6 @@ page=f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="
 <div id="intro" role="dialog" aria-label="The Haraka Story"><canvas aria-hidden="true"></canvas><p class="verse"><span>A story of <em>belief,</em></span><br><span>intention,</span> <span>and execution.</span></p><p class="yrs" aria-hidden="true"><span>2024</span><span>2026</span></p><div class="go"><button id="loud" type="button"><span>Play with sound</span><i>{WAVE}</i></button><button id="quiet" type="button"><span>Play without</span><i></i></button></div></div>
 <nav id="line" aria-label="Chapters"><canvas aria-hidden="true"></canvas><div class="chs"></div><i class="head" aria-hidden="true"></i></nav>
 <main id="reel"><div id="strip">{chr(10).join(P)}</div></main>
-<div id="dock"><button id="sound" type="button" aria-pressed="false" aria-label="Sound off" title="Sound off">{WAVE}</button></div><script src="main.js"></script></body></html>'''
+<div id="dock"><button id="back" type="button" aria-label="Back to the beginning" title="Back to the beginning"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 17V3.500M4 9.500l6-6 6 6"/></svg></button><button id="sound" type="button" aria-pressed="false" aria-label="Sound off" title="Sound off">{WAVE}</button></div><script src="main.js"></script></body></html>'''
 
 for f in ('index','people'): open(f+'.html','w').write(page)

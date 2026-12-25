@@ -9,19 +9,19 @@ async function audio(){if(ac)return;ac=new (window.AudioContext||webkitAudioCont
  if(buf.score){const s=ac.createBufferSource();s.buffer=buf.score;s.loop=true;s.loopEnd=48;s.connect(bed);s.start()}}
 
 function sound(v){on=v;audio();ac.resume();master.gain.cancelScheduledValues(ac.currentTime);master.gain.setTargetAtTime(v?.75:0,ac.currentTime,v?.5:.12);const b=$('#sound');b.setAttribute('aria-pressed',v);b.title=v?'Sound on':'Sound off';b.setAttribute('aria-label',b.title);level()}
-$('#sound').onclick=()=>sound(!on);
+$('#sound').onclick=()=>sound(!on);const back=$('#back');back.onclick=()=>leap(0);
 document.addEventListener('visibilitychange',()=>{if(ac)document.hidden?ac.suspend():ac.resume()});
 // the piano breathes with the scroll: it opens while you travel and softens when you rest
 let dusk=0,mv=0,tone;function level(){if(!ac)return;bed.gain.setTargetAtTime((.8+.2*mv)*(1-.7*dusk),ac.currentTime,.45);tone.frequency.setTargetAtTime(3200+12000*mv,ac.currentTime,.45)}
 // ---- phones: each part of the story stays put while the next one slides up over it ----
 // part: sections, the colour it arrives in, how long the part before it is held (in screens)
-const PG=[['top','#0c0a09',0],['belief everyone','#0c0a09',.12],['but','#0c0a09',.12],['gap access','#0c0a09',.3],['birth','#f6f5f2',.3],['pioneers mission','#f6f5f2',.35],['bondy','#f6f5f2',.15],['web3 web2 campaign','#260b55',.1],['impact','#0c0a09',.1],['projects','#0c0a09',.1],['drivers ogs','#f6f5f2',.15],['moments-title moments','#0c0a09',.15],['end','#0c0a09',.15]];
+const PG=[['top','#0c0a09',0],['belief everyone','#0c0a09',.12],['but','#0c0a09',.2],['gap access','#0c0a09',.35],['birth pioneers mission','#f6f5f2',.55],['bondy','#f6f5f2',.55],['web3 web2 campaign','#260b55',.55],['impact','#0c0a09',.2],['projects','#0c0a09',.25],['drivers ogs','#f6f5f2',.3],['moments-title moments','#0c0a09',.3],['end','#0c0a09',.3]];
 const div=c=>{const e=document.createElement('div');e.className=c;return e};
 const LV=PG.map(([ids,bg,rest])=>{const q=div('leaf'),veil=div('veil'),bar=div('bar');ids=ids.split(' ');$('#'+ids[0]).before(q);q.append(veil,bar,...ids.map(k=>$('#'+k)));return q._l={q,veil,bar,bg,rest,hot:ids[0]==='gap',y:0}});
 const svh=div('svh');document.body.append(svh);let book=false,VH=0;
 function bind(){book=!wide.matches&&!calm;document.documentElement.classList.toggle('book',book);LV.forEach(l=>{l.q.style.cssText=l.veil.style.cssText=l.bar.style.cssText=''});if(!book)return;
  VH=svh.offsetHeight;const H=LV.map(l=>l.q.getBoundingClientRect().height);let y=0;LV.forEach((l,i)=>{const m=Math.round(VH*l.rest);l.y=y+=m;y+=H[i];l.q.style.marginTop=m+'px';l.q.style.top=`min(0px,100dvh - ${H[i]}px)`})}
-function cover(s,hot){const V=innerHeight;LV.forEach((l,i)=>{const n=LV[i+1],pre=i&&s<l.y-24;l.q.style.visibility=n&&s>n.y+2?'hidden':'';l.q.style.background=pre?l.bg:'';l.bar.style.background=l.hot&&(pre||hot)?'#ff5a0a':pre?l.bg:'';if(i)l.veil.style.opacity=(.24*clamp((s-l.y+V)/V)).toFixed(3)})}
+function cover(s,hot){const V=innerHeight;LV.forEach((l,i)=>{const n=LV[i+1],pre=i&&s<l.y-24;l.q.style.visibility=n&&s>n.y+2?'hidden':'';l.q.style.background=pre?l.bg:'';l.bar.style.background=l.hot&&(pre||hot)?'#ed660c':pre?l.bg:'';if(i)l.veil.style.opacity=(.24*clamp((s-l.y+V)/V)).toFixed(3)})}
 // ---- measured once, moved every frame ----
 let M=[],F=[],E,Q,B=[],S=[],Z=[],shot=-1,A_=[0,1],zt=0,zdir=0,N_=[0,2],TN=[],C_=[0,1],bt=0,bdir=0,W,X,now='';
 const root=document.documentElement.style,rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)),mix=(a,b,t)=>`rgb(${a.map((v,i)=>Math.round(v+(b[i]-v)*t))})`,ease=t=>t*t*(3-2*t);
@@ -29,7 +29,7 @@ const box=el=>{const r=el.getBoundingClientRect(),q=book&&el.closest('.leaf');if
 // a title fills the screen edge to edge, up to its cap
 function titles(){$$('.fit').forEach(e=>{e.style.fontSize='100px';const u=innerHeight/900,m=wide.matches?(e.dataset.m||96)*u:20,w=e.getBoundingClientRect().width,cap=wide.matches?e.dataset.max*u:innerHeight*.4;e.style.fontSize=Math.min(cap,(innerWidth-2*m)/w*98)+'px'});$('#top').style.setProperty('--hw',wide.matches?$('#top h1').getBoundingClientRect().width+'px':'100%')}
 const chs=$('.chs'),tabs=$$('[data-ch]').map(s=>{const a=document.createElement('a'),n=document.createElement('span');a.href='#'+s.id;n.textContent=s.dataset.ch;a.setAttribute('aria-label',s.dataset.ch);a.append(n);chs.append(a);return{a,s}});
-const NT=10.5;let thR=0;const thF=()=>clamp((thR-8.1)/1.5),thq=()=>ease(clamp((thF()-.4)/.3));let DR=[0,1];const sol=$('#bondy'),door=$('.door'),ph=$$('.ph'),imp=$('#impact'),ctry=$$('.ctry'),gt=$('.gt'),fin=$('#end'),finW=$$('.stick>h2 span',fin),call=$('.call'),sun=$('.sun'),bloom=$('.bloom'),paper=rgb('#f6f5f2'),orange=rgb('#ff5a0a');
+const NT=10.5;let thR=0;const thF=()=>clamp((thR-8.1)/1.5),thq=()=>ease(clamp((thF()-.4)/.3));let DR=[0,1];const sol=$('#bondy'),door=$('.door'),ph=$$('.ph'),imp=$('#impact'),ctry=$$('.ctry'),gt=$('.gt'),fin=$('#end'),finW=$$('.stick>h2 span',fin),call=$('.call'),sun=$('.sun'),bloom=$('.bloom'),paper=rgb('#f6f5f2'),orange=rgb('#ed660c');
 tabs.forEach((t,i)=>t.a.onclick=e=>{e.preventDefault();leap(t.p)});
 // between scenes the words stand still and the pictures carry the story across them.
 // each entry: element, where it takes hold, where it lets go, where it naturally sits
@@ -60,15 +60,15 @@ function hold(s){const K=W*.075;HD.forEach(([e,a,z,o,so],i)=>{const v=(s-z)/K,x=
  const rw=NT*(s-E[0])/(E[1]-W);ttlH.style.opacity=1-clamp((rw+.4)/.07);HEL[7].style.background=s>Q[0]-W?'#f6f5f2':'';{const q=ease(clamp(((s-HD[5][2])/W-.2)/.24)),t=HEL[10].style;HEL[9].style.visibility=HEL[10].style.visibility=s>HD[5][2]-W*.4?'':'hidden';t.opacity=q;t.filter=q<1?`blur(${(10*(1-q)).toFixed(1)}px)`:'none'}nav.classList.toggle('cut',!!cut)}
 function measure(){flow=wide.matches&&!calm;document.documentElement.classList.toggle('flow',flow);HEL.concat(acc2).forEach(e=>{e.style.transform=e.style.background=e.style.visibility=e.style.clipPath=e.style.opacity=e.style.filter=''});acc2.style.top=acc.offsetTop+'px';birth.style.clipPath=birth.style.visibility=ttlH.style.opacity='';cut=null;[butH,proj,...bil.children].forEach(e=>e.style.opacity=e.style.transform='');nav.classList.remove('hot');titles();bind();W=wide.matches?innerWidth:book?VH:innerHeight;X=max();
  M=wide.matches&&!calm?$$('[data-in]').map(e=>{const[b,w]=box(e.parentNode);return{e,c:b+w/2,w}}):[];
- F=$$('[data-fill]').map(e=>[e,...box(e)]);Q=box(fin);N_=box(sol);C_=box($('#campaign'));Z=$$('[data-bg]').map(s=>({id:s.id,sol:s===sol,th:s.id==='thanks',b:box(s)[0],off:wide.matches?-.25:.16,c:['bg','fg','ac'].map(k=>rgb(s.dataset[k]))}));E=box($('#moments'));B=$$('[data-grow]').map(e=>[e,...box(e.parentNode)]);
+ F=$$('[data-fill]').map(e=>{const[b,w]=box(e),sec=e.closest('.b');return[e,b,w,book&&!sec.nextElementSibling?box(sec)[0]+box(sec)[1]-W*.92:0]});Q=box(fin);N_=box(sol);C_=box($('#campaign'));Z=$$('[data-bg]').map(s=>({id:s.id,sol:s===sol,th:s.id==='thanks',b:box(s)[0],off:wide.matches?-.25:.16,c:['bg','fg','ac'].map(k=>rgb(s.dataset[k]))}));E=box($('#moments'));B=$$('[data-grow]').map(e=>[e,...box(e.parentNode)]);
  const mg=parseFloat(getComputedStyle($('#projects')).paddingLeft);tabs.forEach((t,i)=>{t.b=box(t.s)[0];t.p=i?Math.min(t.b,X):0});
 A_=box(imp);DR=box(door);if(flow)holds();globeFit();photosFit();
  S=wide.matches?$$('.b:not(.pin),.man,.place,.faces').map(e=>box(e)[0]-(e.matches('.place')?mg:flow&&e.id==='gap'?W*.16:0)).concat(N_[0],N_[0]+N_[1]-W,ph.map((_,i)=>E[0]+(E[1]-W)*(i+1)/NT),E[0]+(E[1]-W)*9.75/NT,[0,1,2,3].map(i=>A_[0]+(A_[1]-W)*i/3),Q[0],Q[0]+(Q[1]-W)*.42,X):[];
  BT=wide.matches?['#belief','#everyone','#drivers','#but','#gap','#access','#birth','#mission','#bondy','#web3','#web2','#campaign','#projects','#moments-title','#thanks'].map(i=>box($(i))[0]-(flow&&i==='#gap'?W*.16:0)).concat(N_[0]+(N_[1]-W)*.7,flow?H0+W*.25:[]):[];TN=wide.matches?ph.map((_,i)=>E[0]+(E[1]-W)*(i+1)/NT).concat([0,1,2,3].map(i=>A_[0]+(A_[1]-W)*i/3)):[];
  now='';fitline();draw()}
-function draw(){const s=at(),mid=s+W/2;if(flow)hold(s);else{const[a,w]=box(bil),x=a-s,m=s/X*cw,on=wide.matches?x<cw&&x+w>0:x<ch*.5&&x+w>ch*.5;cut=on?(wide.matches?[x,x+w,'#0c0a09']:[0,cw,'#0c0a09']):null;nav.classList.toggle('cut',!!cut);nav.classList.toggle('hot',!!cut&&m>=cut[0]&&m<cut[1]);if(book)cover(s,on)}
+function draw(){const s=at(),mid=s+W/2;back.classList.toggle('show',s>W*1.2);if(flow)hold(s);else{const[a,w]=box(bil),x=a-s,m=s/X*cw,on=wide.matches?x<cw&&x+w>0:x<ch*.5&&x+w>ch*.5;cut=on?(wide.matches?[x,x+w,'#0c0a09']:[0,cw,'#0c0a09']):null;nav.classList.toggle('cut',!!cut);nav.classList.toggle('hot',!!cut&&m>=cut[0]&&m<cut[1]);if(book)cover(s,on)}
  for(const m of M){const c=m.c+(flow&&m.k>=0?SH[m.k]:0);if(Math.abs(c-mid)<W/2+m.w)m.e.style.transform=`translate3d(${((c-mid)/W*-.07*m.w).toFixed(1)}px,0,0)`;}
- for(const[e,b,w]of F)if(!calm)e.style.setProperty('--p',clamp(wide.matches?(s+W*.62-b)/(W*.5):(s+W*.86-b)/(w+W*.25)));
+ for(const[e,b,w,z]of F)if(!calm)e.style.setProperty('--p',clamp(wide.matches?(s+W*.62-b)/(W*.5):z?(s+W*.86-b)/(z+W*.86-b):(s+W*.86-b)/(w+W*.25)));
  for(const[e,b,w]of B)e.style.transform=`scale${wide.matches?'Y':'X'}(${calm?1:(1-(1-clamp((s+W*.95-b)/(W*.42)))**3).toFixed(4)})`;
  nav.classList.toggle('bare',s>C_[0]-W&&s<A_[0]-(flow?W:0));
  if(s>A_[0]-W&&s<A_[0]+A_[1])impact(3*(s-A_[0])/(A_[1]-W));
@@ -89,7 +89,7 @@ function draw(){const s=at(),mid=s+W/2;if(flow)hold(s);else{const[a,w]=box(bil),
  line(s)}
 let brun=0,bl=0;function turnPage(n){const dt=bl?Math.min(100,n-bl):16;bl=n;bt=clamp(bt+bdir*dt/(bdir>0?700:400));draw();if(bdir>0?bt<1:bt>0)requestAnimationFrame(turnPage);else brun=bl=0}
 // the last light opens by itself: nothing left to scroll
-const LAST=['#f6f5f2','#0c0a09','#c43f00'].map(rgb);let zl=0;function glow(n){const dt=zl?Math.min(50,n-zl):16;zl=n;zt=clamp(zt+zdir*dt/(zdir>0?1900:600));draw();if(zdir>0?zt<1:zt>0)requestAnimationFrame(glow);else zl=0}
+const LAST=['#f6f5f2','#0c0a09','#ed660c'].map(rgb);let zl=0;function glow(n){const dt=zl?Math.min(50,n-zl):16;zl=n;zt=clamp(zt+zdir*dt/(zdir>0?1900:600));draw();if(zdir>0?zt<1:zt>0)requestAnimationFrame(glow);else zl=0}
 // the timeline: the whole story left to right, ticks rising around the marker
 const cv=$('#line canvas'),cx=cv.getContext('2d'),head=$('.head');let cw,ch,hover=-1,seen_=0;
 function fitline(){const r=Math.min(2,devicePixelRatio);cw=cv.clientWidth;ch=cv.clientHeight;cv.width=cw*r;cv.height=ch*r;cx.setTransform(r,0,0,r,0,0);tabs.forEach(t=>{const k=t.p/X;t.a.style.left=k*100+'%';t.a.style.translate=k>.915?'-100%':'';if(k>.915&&k<1)t.a.style.left='100%'});tabs.forEach(t=>{const q=t.a.firstChild.getBoundingClientRect();t.x=q.left;t.w=q.width})}
@@ -158,7 +158,7 @@ function step(n){if(!run){vel=0;return}const dt=last?Math.min(.05,(n-last)/1000)
 // the pace of the story: photos flow by, and the lines that matter take longer to pass
 let BT=[];const pace=s=>1-.42*BT.reduce((m,b)=>Math.max(m,Math.exp(-(((s-b)/(W*.2))**2))),0);
 // far along the timeline, the story dissolves and opens again there while the marker travels
-let mark=null,hop=0;function leap(v){v=clamp(v,0,X);if(calm||!wide.matches||Math.abs(v-at())<W*2.5)return go(v,.42);if(hop)return;hop=1;run=0;const a=at(),t0=performance.now(),strip=$('#strip');strip.classList.add('gone');let cut=0;(function f(n){const t=n-t0;mark=a+(v-a)*ease(clamp(t/1100));if(t>380&&!cut){cut=1;put(v);goal=v;strip.classList.remove('gone')}line(at());if(t<1100)return requestAnimationFrame(f);mark=null;hop=0;line(at())})(t0)}
+let mark=null,hop=0;function leap(v){v=clamp(v,0,X);if(calm||Math.abs(v-at())<W*2.5)return go(v,.42);if(hop)return;hop=1;run=0;const a=at(),t0=performance.now(),strip=$('#strip');strip.classList.add('gone');let cut=0;(function f(n){const t=n-t0;mark=a+(v-a)*ease(clamp(t/1100));if(t>380&&!cut){cut=1;put(v);goal=v;strip.classList.remove('gone')}line(at());if(t<1100)return requestAnimationFrame(f);mark=null;hop=0;line(at())})(t0)}
 // how fast the story is moving, 0 to 1: the timeline and the piano both follow it
 let ps=0,pt=0,mvR=0;function feel(n){const s=at(),dt=Math.max(1,n-pt),v=Math.min(1,Math.abs(s-ps)/dt/2.6);ps=s;pt=n;mv+=(v-mv)*Math.min(1,dt/260);level();line(s);if(mv>.004||v>.004)requestAnimationFrame(feel);else{mv=0;mvR=0;level();line(s)}}
 let q=0;const seen=()=>{if(!run)goal=at();if(!mvR&&!opening&&!calm){mvR=1;ps=at();pt=performance.now();requestAnimationFrame(feel)}if(!q){q=1;requestAnimationFrame(()=>{q=0;if(!opening)draw()});settle()}};reel.addEventListener('scroll',seen,{passive:true});addEventListener('scroll',seen,{passive:true});
@@ -173,7 +173,7 @@ addEventListener('pointermove',e=>{if(!d)return;d.v=(d.l-e.clientX)/Math.max(1,e
 const drop=e=>{if(d){goal=at();if(e.timeStamp-d.t<60)go(goal+d.v*320);d=null;document.body.classList.remove('drag')}scrub=false};let scrub=false;addEventListener('pointerup',drop);addEventListener('pointercancel',drop);
 const bar=$('#line'),seek=x=>go(clamp(x/innerWidth)*X);bar.addEventListener('pointermove',e=>{hover=e.clientX;if(!opening&&!run)line(at())});bar.addEventListener('pointerleave',()=>{hover=-1;if(!opening)line(at())});let sx=0;
 bar.addEventListener('pointerdown',e=>{if(opening||!wide.matches)return;sx=e.clientX;scrub='maybe'});addEventListener('pointermove',e=>{if(!scrub||(scrub==='maybe'&&Math.abs(e.clientX-sx)<5))return;scrub=true;seek(e.clientX)});
-bar.addEventListener('click',e=>{if(opening)return;if(Math.abs(e.clientX-sx)>=5){e.preventDefault();e.stopPropagation()}else if(wide.matches&&!e.target.closest('a'))leap(clamp(e.clientX/innerWidth)*X)},true);
+bar.addEventListener('click',e=>{if(opening)return;if(wide.matches&&Math.abs(e.clientX-sx)>=5){e.preventDefault();e.stopPropagation()}else if(wide.matches&&!e.target.closest('a'))leap(clamp(e.clientX/innerWidth)*X)},true);
 // a focused control off screen should come into view
 let keep=0,lw=innerWidth;addEventListener('resize',()=>{if(!wide.matches&&innerWidth===lw)return;lw=innerWidth;keep=X?at()/X:0;run=0;shot=-1;measure();put(keep*X)});
 // ---- film clips play only on screen; photos switch on a hard cut ----
@@ -192,7 +192,7 @@ function open_(){const w=innerWidth,h=innerHeight,r=Math.min(2,devicePixelRatio)
   const cxx=w/2;ix.fillStyle='#f7f1e6';if(t>2.3)for(const p of P){const a=out(clamp((t-2.3-p.d*.5)/1.7)),b=ease(clamp((t-4-p.i/N*.75)/1.15)),c=out(clamp((t-5.1-p.i/N*.5)/.6)),big=p.i%10===0,tx=Math.min(p.i/N*w,w-1);
    let x=cxx+(p.x+Math.sin(t*.5+p.f)*10*u-cxx)*a,y=y0+(p.y+Math.cos(t*.4+p.f)*10*u-y0)*a;x+=(tx-x)*b;y+=(y0-y)*b;const d0=tx/(w*.03),l=((big?.3:.15)+.42*Math.exp(-d0*d0))*H,R=p.s*(1-c)+.5*(big?2:1)*c;
    ix.globalAlpha=Math.min(1,a*3)*((.55+.35*Math.sin(t*2+p.f))*(1-c)+(p.i?.5:1)*c);if(c<=0){ix.beginPath();ix.arc(x,y,R,0,7);ix.fill()}else ix.fillRect(x-(1-c)*R,y,big?2:1,2+(l-2)*c)}
-  const b=ease(clamp((t-4)/1.2)),c=out(clamp((t-5.1)/.6)),q=out(clamp(t/.9)),beat=1+.35*Math.max(0,Math.sin(t*3.4))**6,R=6*u*q*beat*(1-c),x=cxx*(1-b);ix.globalAlpha=q;ix.fillStyle='#ff5a0a';if(c<1){ix.beginPath();ix.arc(x+2,y0,Math.max(.01,R),0,7);ix.fill()}if(c>0)ix.fillRect(0,y0,3,$('.head').offsetHeight*c);
+  const b=ease(clamp((t-4)/1.2)),c=out(clamp((t-5.1)/.6)),q=out(clamp(t/.9)),beat=1+.35*Math.max(0,Math.sin(t*3.4))**6,R=6*u*q*beat*(1-c),x=cxx*(1-b);ix.globalAlpha=q;ix.fillStyle='#ed660c';if(c<1){ix.beginPath();ix.arc(x+2,y0,Math.max(.01,R),0,7);ix.fill()}if(c>0)ix.fillRect(0,y0,3,$('.head').offsetHeight*c);
   t<6.3?requestAnimationFrame(f):ready()})(t0)}
 const hurry=e=>{if(opening&&!ready_&&(e.type==='pointerdown'||[' ','Enter','Escape'].includes(e.key))){e.preventDefault();ready()}};addEventListener('pointerdown',hurry);addEventListener('keydown',hurry);
 Promise.race([document.fonts.ready,new Promise(r=>setTimeout(r,2500))]).then(()=>{measure();if(skip)return begin(false);calm?ready():open_()});

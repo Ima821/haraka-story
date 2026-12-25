@@ -106,7 +106,7 @@ h1,h2,h3,.xl,.lg,.huge,dt{font-weight:800;letter-spacing:-.045em;line-height:.93
 @media(max-width:899px),(orientation:portrait){
 :root{--u:1px;--m:20px}body{font-size:17px;overflow:auto}#reel{height:auto;overflow:visible;cursor:auto}#strip{display:block;width:auto}.b:not(.pin){overflow:clip}.b{height:auto;min-width:0;min-height:0;padding:72px 20px;display:block}.b.first{margin:0;padding-top:45svh}
 .b>*+*{margin-top:44px}.xl,h2.say,p.say.xl{font-size:13.600vw;white-space:normal;width:auto;line-height:.96}.xl.big{font-size:16.500vw}.lg{font-size:11vw}.lead{font-size:21px}.over{font-size:9vw;margin-bottom:12px}#everyone .lead{margin-bottom:18px}
-.hero{display:flex;height:100svh;padding:64px 20px 84px}.hero>*+*{margin-top:0}.hero h1{white-space:normal;width:auto;font-size:21vw!important;line-height:.88;margin:20px 0 18px}.cap{gap:20px;font-size:14px;flex-wrap:wrap}.cap p:nth-child(2),.cap p:nth-child(3){flex:1}.cap p:first-child{width:100%}
+.hero{display:flex;height:100svh;padding:64px 20px 84px}.hero>*+*{margin-top:0}.cap{gap:20px;font-size:14px;flex-wrap:wrap}.cap p:nth-child(2),.cap p:nth-child(3){flex:1}.cap p:first-child{width:100%}
 .tall,.door{width:100%;height:110vw}#access h2{font-size:13.600vw}.faces{display:grid;grid-template-columns:1fr 1fr;gap:12px}.faces .fr{width:auto;height:60vw}#but{padding-block:34svh}.bil{display:block}.huge{font-size:58vw}.bil .xl{margin-top:26px}.bil .lead{margin-top:14px}
 #gap{padding:72px 0 0}.bil{padding:0 20px}.bars{display:block}.bars>div{width:auto;height:172px}.bars i{inset:0 auto 0 0;width:calc(var(--v)*1%);height:auto;transform-origin:left}.bars>div>div,.bars .up>div{inset:0 auto auto calc(var(--v)*1% + 20px);right:20px;bottom:auto;padding-top:26px;color:var(--fg)}.bars>div:nth-child(1)>div,.bars>div:nth-child(3)>div{left:20px;right:auto;width:calc(var(--v)*1% - 34px);color:#0c0a09}dt{font-size:62px}dd{font-size:16px}
 .man{display:block}.man .fr{width:100%;height:112vw}.man>div:last-child{width:auto;margin-top:22px}.man h3{font-size:19vw;margin-bottom:12px}.hand{font-size:38px;margin-top:16px}.two{display:block}.two .lead{margin-top:14px}.og{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}.og .fr{width:auto;grid-column:span 2}.og .fr:nth-child(-n+2){grid-column:span 3}
@@ -128,7 +128,7 @@ h1,h2,h3,.xl,.lg,.huge,dt{font-weight:800;letter-spacing:-.045em;line-height:.93
 .v3 .call{grid-template:1fr 1.25fr 1fr/1fr 1fr;padding-top:48px}.v3 .call img,.v3 .call :is(.c-michael,.c-jessica){grid-column:auto}.v3 .call .c-ima{order:1;grid-column:span 2}.c-dawson,.c-will{order:2}.c-michael{object-position:42% 50%}.c-jessica{object-position:64% 50%}.c-dawson{object-position:51% 50%}.c-will{object-position:80% 50%}
 .v3 #end .stick{height:100dvh}
 /* the opening reads straight down */
-.v3 .hero{padding-bottom:28px}.v3 .hero h1{font-size:19.500vw!important}.v3 .hero .cap{flex-direction:column;gap:12px}.cap p:nth-child(n){flex:none;width:auto}
+.v3 .hero{padding-bottom:28px}.v3 .hero .cap{flex-direction:column;gap:12px}.cap p:nth-child(n){flex:none;width:auto}
 /* every chapter carries its own paper, so nothing has to wait for the page to change colour */
 .v3 .b:not(.hero){color:var(--fg)}.v3 .b:not(#bondy):not(#moments){background:var(--bg);box-shadow:0 1px var(--bg)}#line::before{display:none}.lead{text-wrap:balance}
 .v3 :is(#top,#belief,#everyone,#but,#gap,#access,#impact,#projects,#moments-title,#end){--bg:#0c0a09;--fg:#f6f5f2;--ac:#ff5a0a}
@@ -142,4 +142,18 @@ h1,h2,h3,.xl,.lg,.huge,dt{font-weight:800;letter-spacing:-.045em;line-height:.93
 .v3 .stick:has(.ring){perspective:900px;perspective-origin:50% 50%;overflow:visible}.v3 #moments{overflow-x:clip}#lights{height:100lvh}.ph{backface-visibility:hidden}
 }
 @media(max-width:899px),(orientation:portrait){.v3 #gap{padding-top:0!important}.v3 #gap .bil{width:auto;min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:72px 20px 40px}#line.hot{background:#ff5a0a}.v3 #gap .bars{margin:72px 0 0}.v3 #gap .huge{font-size:62vw}.v3 #gap .bil .xl{font-size:21vw}.v3 #gap .bil .lead{font-size:20px}}
+/* ===== phones, round 16: a book. on laptops these wrappers do nothing ===== */
+.sheet,.hold,.leaf{display:contents}.bar,#paper,.svh{display:none}
+@media(max-width:899px),(orientation:portrait){
+.svh{display:block;position:absolute;left:0;top:0;width:0;height:100svh;visibility:hidden;pointer-events:none}
+.book #strip{isolation:isolate}.book .sheet{display:block;position:relative;pointer-events:none}.book .hold{display:block;position:sticky}.book .leaf{display:block;position:sticky;top:0;min-height:100lvh;pointer-events:auto;background:var(--bg)}
+.book .bar{display:block;position:sticky;top:0;height:48px;margin-bottom:-48px;z-index:6;background:var(--bg)}.book #line,.book #line.hot{background:transparent}
+.book #paper{display:block;position:fixed;left:0;top:0;width:100%;height:100lvh;z-index:15;pointer-events:none}
+/* the opening: the six of them first, the name under them */
+.v3 .hero{padding-inline:0;padding-top:48px;height:100svh}.v3 .hero .crew{width:100%}.v3 .hero h1{white-space:nowrap;width:max-content;line-height:1.1;margin:14px auto 12px!important}.v3 .hero .cap{padding-inline:20px;gap:8px;line-height:1.32}.crew img{object-position:50% 30%}
+/* pages that hold one thought */
+.v3 #belief,.v3 #but,.v3 #birth{display:flex;flex-direction:column;justify-content:center;min-height:100svh;padding-block:48px 28px!important}.v3 #belief{min-height:86svh}
+.v3 #birth .over{font-size:15vw;margin-bottom:3vw!important}.v3 .by{font-size:7vw}.v3 #pioneers{padding-top:80px!important}.v3 #pioneers>.by+*{margin-top:22px}
+}
+.book #top,.book #but,.book #birth{min-height:100lvh}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01s!important;transition-delay:0s!important}.fit,.fit *{transition:none!important}}

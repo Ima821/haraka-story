@@ -157,6 +157,8 @@ h1,h2,h3,.xl,.lg,.huge,dt{font-weight:800;letter-spacing:-.045em;line-height:.93
 .v3 #birth .over{font-size:15vw;margin-bottom:3vw!important}.v3 .by{font-size:7vw}.v3 #pioneers{padding-top:80px!important}.v3 #pioneers>.by+*{margin-top:22px}
 }
 .book #top,.book #but,.book #birth{min-height:100lvh}
+/* phones: the lilac melts into the purple, with no edge between them */
+.book #web3{background:none!important;box-shadow:none!important}
 /* back to the beginning: up on phones, left on laptops, the way the story runs */
 #back{width:44px;height:44px;border-radius:50%;background:var(--bg);display:grid;place-items:center;pointer-events:auto;opacity:0;visibility:hidden;transition:opacity .25s,visibility 0s .25s,scale .16s var(--out)}#back.show{opacity:1;visibility:visible;transition:opacity .25s,scale .16s var(--out)}#back:active{scale:.95}
 #back svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2}@media(min-width:900px) and (orientation:landscape){#back svg{rotate:-90deg}#dock{gap:8px}}

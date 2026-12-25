@@ -159,6 +159,8 @@ h1,h2,h3,.xl,.lg,.huge,dt{font-weight:800;letter-spacing:-.045em;line-height:.93
 .book #top,.book #but,.book #birth{min-height:100lvh}
 /* phones: the lilac melts into the purple, with no edge between them */
 .book #web3{background:none!important;box-shadow:none!important}
+/* phones: names are the size of "Celebrating everyone" */
+@media(max-width:899px),(orientation:portrait){.v3 .man h3{font-size:11vw;line-height:1.1;margin-bottom:8px}.v3 .and{font-size:18vw!important;margin-block:20px!important}}
 /* back to the beginning: up on phones, left on laptops, the way the story runs */
 #back{width:44px;height:44px;border-radius:50%;background:var(--bg);display:grid;place-items:center;pointer-events:auto;opacity:0;visibility:hidden;transition:opacity .25s,visibility 0s .25s,scale .16s var(--out)}#back.show{opacity:1;visibility:visible;transition:opacity .25s,scale .16s var(--out)}#back:active{scale:.95}
 #back svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2}@media(min-width:900px) and (orientation:landscape){#back svg{rotate:-90deg}#dock{gap:8px}}

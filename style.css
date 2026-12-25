@@ -142,15 +142,16 @@ h1,h2,h3,.xl,.lg,.huge,dt{font-weight:800;letter-spacing:-.045em;line-height:.93
 .v3 .stick:has(.ring){perspective:900px;perspective-origin:50% 50%;overflow:visible}.v3 #moments{overflow-x:clip}#lights{height:100lvh}.ph{backface-visibility:hidden}
 }
 @media(max-width:899px),(orientation:portrait){.v3 #gap{padding-top:0!important}.v3 #gap .bil{width:auto;min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:72px 20px 40px}#line.hot{background:#ff5a0a}.v3 #gap .bars{margin:72px 0 0}.v3 #gap .huge{font-size:62vw}.v3 #gap .bil .xl{font-size:21vw}.v3 #gap .bil .lead{font-size:20px}}
-/* ===== phones, round 16: a book. on laptops these wrappers do nothing ===== */
-.sheet,.hold,.leaf{display:contents}.bar,#paper,.svh{display:none}
+/* ===== phones, round 17: each part is covered by the next. on laptops these wrappers do nothing ===== */
+.leaf{display:contents}.bar,.veil,.svh{display:none}
 @media(max-width:899px),(orientation:portrait){
 .svh{display:block;position:absolute;left:0;top:0;width:0;height:100svh;visibility:hidden;pointer-events:none}
-.book #strip{isolation:isolate}.book .sheet{display:block;position:relative;pointer-events:none}.book .hold{display:block;position:sticky}.book .leaf{display:block;position:sticky;top:0;min-height:100lvh;pointer-events:auto;background:var(--bg)}
+.book #strip{isolation:isolate}.book .leaf{display:block;position:sticky;min-height:100lvh;background:var(--bg)}
+/* the part being covered falls into shade */
+.book .leaf+.leaf>.veil{display:block;position:absolute;left:0;right:0;bottom:100%;height:100lvh;background:#000;opacity:0;pointer-events:none}
 .book .bar{display:block;position:sticky;top:0;height:48px;margin-bottom:-48px;z-index:6;background:var(--bg)}.book #line,.book #line.hot{background:transparent}
-.book #paper{display:block;position:fixed;left:0;top:0;width:100%;height:100lvh;z-index:15;pointer-events:none}
 /* the opening: the six of them first, the name under them */
-.v3 .hero{padding-inline:0;padding-top:48px;height:100svh}.v3 .hero .crew{width:100%}.v3 .hero h1{white-space:nowrap;width:max-content;line-height:1.1;margin:14px auto 12px!important}.v3 .hero .cap{padding-inline:20px;gap:8px;line-height:1.32}.crew img{object-position:50% 30%}
+.v3 .hero{padding-inline:0;padding-top:48px;height:100svh}.v3 .hero .crew{width:100%}.v3 .hero h1{white-space:nowrap;width:max-content;line-height:1.1;margin:14px auto 12px!important}.v3 .hero .cap{padding-inline:20px;gap:12px;line-height:1.36;align-items:center;text-align:center}.v3 .hero .cap p{text-align:center}.crew img{object-position:50% 30%}
 /* pages that hold one thought */
 .v3 #belief,.v3 #but,.v3 #birth{display:flex;flex-direction:column;justify-content:center;min-height:100svh;padding-block:48px 28px!important}.v3 #belief{min-height:86svh}
 .v3 #birth .over{font-size:15vw;margin-bottom:3vw!important}.v3 .by{font-size:7vw}.v3 #pioneers{padding-top:80px!important}.v3 #pioneers>.by+*{margin-top:22px}
